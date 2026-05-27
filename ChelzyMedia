@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Chelzy Media | Members Area + AI Freelance Hacks</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0a;
+            color: #eee;
+            line-height: 1.6;
+        }
+
+        .neon-green {
+            color: #00ff88;
+            text-shadow: 0 0 5px #00ff88, 0 0 10px #00ff8840;
+        }
+
+        .neon-pink {
+            color: #ff2a6d;
+            text-shadow: 0 0 5px #ff2a6d, 0 0 10px #ff2a6d40;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            border-bottom: 1px solid #1f1f1f;
+        }
+
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo span:first-child { color: #ff2a6d; }
+        .logo span:last-child { color: #00ff88; }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: #aaa;
+            margin-top: 10px;
+        }
+
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            padding: 50px 20px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .hero-content h1 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .checklist {
+            list-style: none;
+            margin: 25px 0;
+        }
+
+        .checklist li {
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checklist li::before {
+            content: "✓";
+            color: #00ff88;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .price-card {
+            background: #111;
+            border: 1px solid #2a2a2a;
+            border-radius: 28px;
+            padding: 30px;
+            text-align: center;
+            flex: 0.8;
+            min-width: 280px;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #00ff88;
+            margin: 15px 0;
+        }
+
+        .btn-buy {
+            background: #00ff88;
+            color: #0a0a0a;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.2s;
+        }
+
+        .btn-buy:hover {
+            box-shadow: 0 0 20px #00ff88;
+            transform: scale(1.02);
+        }
+
+        .members-area {
+            background: linear-gradient(135deg, #0f0f0f, #0a0a0a);
+            border: 2px solid #00ff88;
+            border-radius: 32px;
+            padding: 40px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .members-area h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .password-form {
+            max-width: 400px;
+            margin: 30px auto;
+        }
+
+        .password-form input {
+            width: 100%;
+            padding: 15px;
+            background: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .btn-members {
+            background: #ff2a6d;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .module-card {
+            background: #111;
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid #2a2a2a;
+            transition: all 0.3s;
+        }
+
+        .module-card:hover {
+            border-color: #00ff88;
+        }
+
+        .module-card h3 {
+            color: #00ff88;
+            margin-bottom: 15px;
+        }
+
+        .video-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .video-list li {
+            margin: 10px 0;
+            padding: 8px;
+            background: #1a1a1a;
+            border-radius: 8px;
+        }
+
+        .video-list a {
+            color: #ff2a6d;
+            text-decoration: none;
+        }
+
+        .video-list a:hover {
+            color: #00ff88;
+        }
+
+        .tips-section {
+            background: #0f0f0f;
+            border-radius: 32px;
+            padding: 40px 30px;
+            margin: 40px 0;
+            border: 1px solid #1f1f1f;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .tip-card {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 20px;
+            border-left: 4px solid #ff2a6d;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: #111;
+            max-width: 500px;
+            width: 90%;
+            padding: 30px;
+            border-radius: 32px;
+            border: 1px solid #00ff88;
+        }
+
+        .modal-content input, .modal-content textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            background: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 12px;
+            color: white;
+        }
+
+        .close-modal {
+            float: right;
+            font-size: 28px;
+            cursor: pointer;
+            color: #ff2a6d;
+        }
+
+        .success-message {
+            background: #00ff8822;
+            border: 1px solid #00ff88;
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            margin: 15px 0;
+            color: #00ff88;
+        }
+
+        .error-message {
+            background: #ff2a6d22;
+            border: 1px solid #ff2a6d;
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            margin: 15px 0;
+            color: #ff2a6d;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #1f1f1f;
+            margin-top: 40px;
+            color: #555;
+        }
+
+        @media (max-width: 700px) {
+            .logo { font-size: 2rem; }
+            .hero-content h1 { font-size: 1.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="logo">
+            <span>CHELZY</span><span>MEDIA</span>
+        </div>
+        <div class="tagline">⚡ AI-Powered Freelance Hacks | 5 Modules | 10 Video Guides</div>
+    </header>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Turn <span class="neon-green">₱0</span> into <span class="neon-pink">₱50k/mo</span> with Faceless Systems</h1>
+            <ul class="checklist">
+                <li>5 Complete Training Modules</li>
+                <li>10 Step-by-Step Video Guides</li>
+                <li>Faceless YouTube Automation</li>
+                <li>AI Tools Masterclass (ChatGPT, ElevenLabs, Opus)</li>
+                <li>Client Hunting Scripts that work 2026</li>
+                <li>Lifetime Updates + Private Facebook Group</li>
+            </ul>
+        </div>
+        <div class="price-card">
+            <h3>🚀 COMPLETE TRAINING VAULT</h3>
+            <div class="price">₱399 <small>one-time</small></div>
+            <p>5 Modules · 10 Videos · Lifetime Access</p>
+            <button class="btn-buy" id="openModalBtn">💚 BUY VIA GCASH NOW</button>
+        </div>
+    </div>
+
+    <!-- 🔐 MEMBERS AREA (Password Protected) -->
+    <div class="members-area" id="membersArea">
+        <h2>🔐 <span class="neon-green">MEMBERS AREA</span></h2>
+        <p>Already purchased? Enter your password to access all 5 modules and 10 video guides.</p>
+        <div class="password-form">
+            <input type="password" id="memberPassword" placeholder="Enter Members Area Password">
+            <button class="btn-members" id="unlockBtn">UNLOCK MEMBERS AREA 🔓</button>
+        </div>
+        <div id="membersContent" style="display: none;">
+            <div class="modules-grid" id="modulesGrid">
+                <!-- Modules will be loaded here via JavaScript -->
+            </div>
+        </div>
+        <div id="membersError"></div>
+    </div>
+
+    <!-- FREE AI TIPS SECTION -->
+    <div class="tips-section">
+        <h2 class="neon-green">🤖 FREE AI CONTENT TIPS (Updated Daily)</h2>
+        <div class="tips-grid" id="tipsGrid">
+            <div class="tip-card">💡 Use ChatGPT to write 10 scripts in 1 hour → prompt included inside training</div>
+            <div class="tip-card">🎙️ Best free AI voiceover that sounds human (ElevenLabs clone)</div>
+            <div class="tip-card">📱 Find freelance clients on Facebook groups in 10 minutes</div>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 Chelzy Media · GCash: 09679244959 (Kaye Chelzy Opimo) · Support: kayechelzylavapie@gmail.com
+    </footer>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div id="paymentModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" id="closeModalBtn">&times;</span>
+        <h3 style="color:#00ff88;">💚 GCash Payment Instructions</h3>
+        <p><strong>Send ₱399 to:</strong><br>📱 09679244959<br>👤 Kaye Chelzy Opimo</p>
+        <p><strong>Reference Number:</strong><br> After sending, copy the GCash reference number (transaction ID).</p>
+        <hr style="margin:15px 0;border-color:#333;">
+        <p style="color:#ff2a6d;">⚠️ After payment, fill out the form below. Your Members Area password and training links will be emailed to you automatically.</p>
+        <form id="paymentForm">
+            <input type="text" id="buyerName" placeholder="Your full name" required>
+            <input type="email" id="buyerEmail" placeholder="Your email address" required>
+            <input type="text" id="refNumber" placeholder="GCash Reference Number" required>
+            <button type="submit" class="btn-buy" style="background:#ff2a6d; color:white;">✅ SUBMIT & GET ACCESS</button>
+        </form>
+        <div id="formStatus"></div>
+    </div>
+</div>
+
+<script>
+    // ========== MEMBERS AREA PASSWORD ==========
+    const CORRECT_PASSWORD = "ChelzyMedia27";
+
+    // ========== TRAINING MODULES & VIDEO LINKS ==========
+    // 🔴 IMPORTANT: PALITAN ANG MGA LINK SA IBABA NG IYONG TUNAY NA VIDEO LINKS 🔴
+    const modulesData = [
+        {
+            title: "📹 MODULE 1: Faceless YouTube System",
+            videos: [
+                { name: "Video 1: Channel Setup & Niche Selection", link: "https://drive.google.com/your-link-here-1" },
+                { name: "Video 2: Scriptwriting with ChatGPT (10 scripts in 1 hour)", link: "https://drive.google.com/your-link-here-2" }
+            ]
+        },
+        {
+            title: "🤖 MODULE 2: AI Tools Masterclass",
+            videos: [
+                { name: "Video 3: ElevenLabs Voiceover (Tunog Tao)", link: "https://drive.google.com/your-link-here-3" },
+                { name: "Video 4: Opus Clip - Long Form to Shorts", link: "https://drive.google.com/your-link-here-4" }
+            ]
+        },
+        {
+            title: "🎯 MODULE 3: Client Hunting Scripts",
+            videos: [
+                { name: "Video 5: Finding Clients on Facebook Groups", link: "https://drive.google.com/your-link-here-5" },
+                { name: "Video 6: Cold DM Templates na Gumagana", link: "https://drive.google.com/your-link-here-6" }
+            ]
+        },
+        {
+            title: "💰 MODULE 4: Pricing & Negotiation",
+            videos: [
+                { name: "Video 7: Paano maningil ng ₱15k+ per client", link: "https://drive.google.com/your-link-here-7" },
+                { name: "Video 8: Retainer Contracts Template", link: "https://drive.google.com/your-link-here-8" }
+            ]
+        },
+        {
+            title: "🚀 MODULE 5: Scaling to ₱50k/month",
+            videos: [
+                { name: "Video 9: Outsourcing at Delegation", link: "https://drive.google.com/your-link-here-9" },
+                { name: "Video 10: Building Your Own Agency", link: "https://drive.google.com/your-link-here-10" }
+            ]
+        }
+    ];
+
+    function renderModules() {
+        const container = document.getElementById('modulesGrid');
+        if (!container) return;
+        
+        container.innerHTML = '';
+        modulesData.forEach(module => {
+            const moduleCard = document.createElement('div');
+            moduleCard.className = 'module-card';
+            
+            let videosHtml = '<ul class="video-list">';
+            module.videos.forEach(video => {
+                videosHtml += `<li>🎬 <a href="${video.link}" target="_blank">${video.name}</a></li>`;
+            });
+            videosHtml += '</ul>';
+            
+            moduleCard.innerHTML = `
+                <h3>${module.title}</h3>
+                ${videosHtml}
+            `;
+            container.appendChild(moduleCard);
+        });
+    }
+
+    document.getElementById('unlockBtn').addEventListener('click', function() {
+        const enteredPassword = document.getElementById('memberPassword').value;
+        const membersContent = document.getElementById('membersContent');
+        const errorDiv = document.getElementById('membersError');
+        
+        if (enteredPassword === CORRECT_PASSWORD) {
+            membersContent.style.display = 'block';
+            errorDiv.innerHTML = '<div class="success-message">✅ Access Granted! Welcome to Chelzy Media Members Area.</div>';
+            renderModules();
+            localStorage.setItem('chelzymedia_unlocked', 'true');
+        } else {
+            errorDiv.innerHTML = '<div class="error-message">❌ Wrong password! Please enter the password sent to your email.</div>';
+            membersContent.style.display = 'none';
+        }
+    });
+
+    if (localStorage.getItem('chelzymedia_unlocked') === 'true') {
+        document.getElementById('membersContent').style.display = 'block';
+        renderModules();
+        document.getElementById('membersError').innerHTML = '<div class="success-message">✅ You are already logged in. Welcome back!</div>';
+    }
+
+    const modal = document.getElementById('paymentModal');
+    const openBtn = document.getElementById('openModalBtn');
+    const closeBtn = document.getElementById('closeModalBtn');
+
+    openBtn.onclick = () => modal.style.display = 'flex';
+    closeBtn.onclick = () => modal.style.display = 'none';
+    window.onclick = (e) => { if(e.target === modal) modal.style.display = 'none'; };
+
+    const form = document.getElementById('paymentForm');
+    const statusDiv = document.getElementById('formStatus');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('buyerName').value;
+        const email = document.getElementById('buyerEmail').value;
+        const reference = document.getElementById('refNumber').value;
+
+        if(!name || !email || !reference) {
+            statusDiv.innerHTML = '<div class="error-message">❌ Please fill in all fields (Name, Email, GCash Reference #).</div>';
+            return;
+        }
+
+        const emailSubject = `🎓 Chelzy Media Training Access - ${name}`;
+        const memberPassword = "ChelzyMedia27";
+        
+        let modulesLinksText = "";
+        modulesData.forEach((module, idx) => {
+            modulesLinksText += `\n📁 ${module.title}:\n`;
+            module.videos.forEach(video => {
+                modulesLinksText += `   🎬 ${video.name}: ${video.link}\n`;
+            });
+        });
+
+        const emailBody = `Hi ${name},
+
+🎉 Congratulations! You now have LIFETIME ACCESS to Chelzy Media Complete Training Bundle.
+
+✅ GCash Reference Number: ${reference}
+✅ Amount: ₱399
+✅ Status: Verified (We will manually double-check within 24 hours)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔐 MEMBERS AREA PASSWORD:
+${memberPassword}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Go to: https://[YOUR-GITHUB-USERNAME].github.io/ChelzyMediaWebsite
+Then click "MEMBERS AREA" and enter the password above.
+
+📹 YOUR 5 MODULES & 10 VIDEO GUIDES:
+${modulesLinksText}
+
+🎁 BONUS: Private Facebook Group (coming soon)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️ IMPORTANT:
+- If you have issues accessing any video, email kayechelzylavapie@gmail.com
+- We will manually verify your GCash payment. If something is wrong, we will email you within 24 hours.
+
+Keep hustling! 💚
+Kaye Chelzy Opimo
+Chelzy Media | @ChelzyMedia
+`;
+
+        statusDiv.innerHTML = `
+            <div class="success-message">
+            ✅ ${name}, access granted! Check your email (${email}) within 5 minutes.<br><br>
+            <strong>🔐 MEMBERS AREA PASSWORD:</strong> ${memberPassword}<br><br>
+            <strong>📹 Quick Access Links:</strong><br>
+            ${modulesData.map(m => `<strong>${m.title}</strong><br>${m.videos.map(v => `🎬 <a href="${v.link}" target="_blank" style="color:#00ff88;">${v.name}</a><br>`).join('')}<br>`).join('')}
+            </div>
+        `;
+
+        let buyersList = JSON.parse(localStorage.getItem('chelzymedia_buyers') || '[]');
+        buyersList.push({ 
+            name, 
+            email, 
+            reference, 
+            amount: 399,
+            date: new Date().toISOString(),
+            password: memberPassword
+        });
+        localStorage.setItem('chelzymedia_buyers', JSON.stringify(buyersList));
+
+        window.location.href = `mailto:${email}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+        window.location.href = `mailto:kayechelzylavapie@gmail.com?subject=NEW BUYER: ${name} - ₱399&body=Name: ${name}%0AEmail: ${email}%0AGCash Ref: ${reference}%0ADate: ${new Date().toISOString()}`;
+        
+        setTimeout(() => {
+            modal.style.display = 'none';
+            form.reset();
+            statusDiv.innerHTML = '';
+        }, 8000);
+    });
+
+    const tipsArray = [
+        "💡 Tip: Use Opus Clip to turn long videos into 10 short clips automatically.",
+        "🤖 ChatGPT prompt: 'Write a 60-sec YouTube script about making money as a student.'",
+        "🎯 Find clients on FB groups: Search 'need video editor' and reply within 5 mins.",
+        "📈 Faceless channel niche: AI History Facts - high CPM and no face needed.",
+        "💰 Charge retainers, not per video. ₱15k/month for 10 videos = easy."
+    ];
+    setInterval(() => {
+        const randomTip = tipsArray[Math.floor(Math.random() * tipsArray.length)];
+        const tipBoxes = document.querySelectorAll('.tip-card');
+        if(tipBoxes.length) {
+            tipBoxes[0].innerHTML = randomTip;
+        }
+    }, 12000);
+</script>
+</body>
+</html>
